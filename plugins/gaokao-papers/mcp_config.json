@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "gaokao-papers": {
+      "serverUrl": "https://exam.bearnext.com/mcp"
+    }
+  }
+}

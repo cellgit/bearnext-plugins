@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kaoyan-papers": {
+      "type": "http",
+      "url": "https://master.bearnext.com/mcp"
+    }
+  }
+}

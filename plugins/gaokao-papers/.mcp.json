@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gaokao-papers": {
+      "type": "http",
+      "url": "https://exam.bearnext.com/mcp"
+    }
+  }
+}

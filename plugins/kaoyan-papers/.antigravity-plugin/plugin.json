@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "kaoyan-papers",
+  "version": "1.0.0",
+  "description": "Find past papers of the kaoyan, China's postgraduate entrance exam: politics, English I and Mathematics I.",
+  "author": {
+    "name": "bearnext",
+    "url": "https://bearnext.com"
+  },
+  "homepage": "https://master.bearnext.com/ai",
+  "keywords": [
+    "kaoyan",
+    "past papers",
+    "exam",
+    "考研",
+    "真题"
+  ],
+  "displayName": "考研真题",
+  "logo": "assets/icon.png"
+}

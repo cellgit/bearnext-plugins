@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gaokao-papers",
+  "version": "1.0.0",
+  "description": "Find past papers of the gaokao, China's college entrance exam, by subject, year and province, plus essay prompts.",
+  "author": {
+    "name": "bearnext",
+    "url": "https://bearnext.com"
+  },
+  "homepage": "https://exam.bearnext.com/ai",
+  "keywords": [
+    "gaokao",
+    "past papers",
+    "exam",
+    "高考",
+    "真题"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "高考真题",
+        "shortDescription": "找历年高考卷和作文题",
+        "longDescription": "按科目、年份、地区和标题找高考试卷和答案，按年份和主题找高考作文题。免费，不用登录。",
+        "developerName": "bearnext",
+        "category": "Education",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://exam.bearnext.com",
+        "privacyPolicyURL": "https://exam.bearnext.com/privacy",
+        "termsOfServiceURL": "https://exam.bearnext.com/terms",
+        "defaultPrompt": [
+          "找浙江近三年的高考数学卷",
+          "有听力音频的全国卷英语有哪些",
+          "历年写科技的高考作文题，挑两道给我练审题"
+        ],
+        "brandColor": "#0E7C6B",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

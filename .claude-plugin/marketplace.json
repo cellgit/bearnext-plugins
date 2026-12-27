@@ -1,0 +1,28 @@
+{
+  "name": "bearnext",
+  "owner": {
+    "name": "bearnext",
+    "url": "https://bearnext.com"
+  },
+  "description": "英语听力、高考真题、考研真题",
+  "plugins": [
+    {
+      "name": "podcast-english",
+      "source": "./plugins/podcast-english",
+      "description": "Find English podcast episodes for Chinese speakers by topic, CEFR level, measured speaking speed and length.",
+      "category": "education"
+    },
+    {
+      "name": "gaokao-papers",
+      "source": "./plugins/gaokao-papers",
+      "description": "Find past papers of the gaokao, China's college entrance exam, by subject, year and province, plus essay prompts.",
+      "category": "education"
+    },
+    {
+      "name": "kaoyan-papers",
+      "source": "./plugins/kaoyan-papers",
+      "description": "Find past papers of the kaoyan, China's postgraduate entrance exam: politics, English I and Mathematics I.",
+      "category": "education"
+    }
+  ]
+}

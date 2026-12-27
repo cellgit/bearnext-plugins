@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "podcast-english",
+  "version": "1.0.0",
+  "description": "Find English podcast episodes for Chinese speakers by topic, CEFR level, measured speaking speed and length.",
+  "author": {
+    "name": "bearnext",
+    "url": "https://bearnext.com"
+  },
+  "homepage": "https://podcast.bearnext.com/ai",
+  "keywords": [
+    "english",
+    "podcast",
+    "listening",
+    "cet",
+    "ielts",
+    "英语听力"
+  ],
+  "displayName": "播客学英语",
+  "logo": "assets/icon.png"
+}

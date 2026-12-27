@@ -1,0 +1,44 @@
+{
+  "name": "bearnext",
+  "interface": {
+    "displayName": "bearnext"
+  },
+  "plugins": [
+    {
+      "name": "podcast-english",
+      "source": {
+        "source": "local",
+        "path": "./plugins/podcast-english"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    },
+    {
+      "name": "gaokao-papers",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gaokao-papers"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    },
+    {
+      "name": "kaoyan-papers",
+      "source": {
+        "source": "local",
+        "path": "./plugins/kaoyan-papers"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}

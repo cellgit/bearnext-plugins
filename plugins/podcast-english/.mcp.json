@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "podcast-english": {
+      "type": "http",
+      "url": "https://podcast.bearnext.com/mcp"
+    }
+  }
+}

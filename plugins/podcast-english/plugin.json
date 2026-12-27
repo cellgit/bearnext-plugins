@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "podcast-english",
+  "version": "1.0.0",
+  "description": "Find English podcast episodes for Chinese speakers by topic, CEFR level, measured speaking speed and length.",
+  "author": {
+    "name": "bearnext",
+    "url": "https://bearnext.com"
+  },
+  "homepage": "https://podcast.bearnext.com/ai",
+  "keywords": [
+    "english",
+    "podcast",
+    "listening",
+    "cet",
+    "ielts",
+    "英语听力"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "播客学英语",
+        "shortDescription": "按水平找英语播客",
+        "longDescription": "按话题、难度、实测语速和时长找英语播客，比较节目快慢，拿到适合四六级、雅思等目标的练法。免费，不用登录。",
+        "developerName": "bearnext",
+        "category": "Education",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://podcast.bearnext.com",
+        "privacyPolicyURL": "https://podcast.bearnext.com/privacy-policy",
+        "termsOfServiceURL": "https://podcast.bearnext.com/terms",
+        "defaultPrompt": [
+          "找三集讲睡眠的英语播客，四级水平，十分钟以内",
+          "有哪些语速慢的英语播客",
+          "我在准备雅思听力，每天二十分钟怎么练"
+        ],
+        "brandColor": "#0E7C6B",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

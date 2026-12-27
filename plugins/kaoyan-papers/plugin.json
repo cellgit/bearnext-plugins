@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kaoyan-papers",
+  "version": "1.0.0",
+  "description": "Find past papers of the kaoyan, China's postgraduate entrance exam: politics, English I and Mathematics I.",
+  "author": {
+    "name": "bearnext",
+    "url": "https://bearnext.com"
+  },
+  "homepage": "https://master.bearnext.com/ai",
+  "keywords": [
+    "kaoyan",
+    "past papers",
+    "exam",
+    "考研",
+    "真题"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "考研真题",
+        "shortDescription": "找历年考研真题",
+        "longDescription": "按科目和年份找考研政治、英语一、数学一真题和答案。免费，不用登录。",
+        "developerName": "bearnext",
+        "category": "Education",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://master.bearnext.com",
+        "privacyPolicyURL": "https://master.bearnext.com/privacy",
+        "termsOfServiceURL": "https://master.bearnext.com/terms",
+        "defaultPrompt": [
+          "找近五年的考研数学一真题",
+          "考研英语一最早能找到哪一年的",
+          "我 12 月考政治，帮我把真题排进每周计划"
+        ],
+        "brandColor": "#0E7C6B",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
