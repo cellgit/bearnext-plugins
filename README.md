@@ -1,6 +1,10 @@
 # bearnext 插件
 
-在 Claude、ChatGPT、Codex、Antigravity 和 T3 Code 里找英语听力、高考真题、考研真题。免费，不用登录。
+说一句话，找到听得懂的英语播客。也能找高考、考研真题。免费，不用登录。
+
+![说一句话，找到听得懂的英语播客](docs/cover.png)
+
+在 Claude、ChatGPT、Codex、Antigravity 和 T3 Code 里都能用。
 
 | 插件 | 能做什么 |
 | --- | --- |
