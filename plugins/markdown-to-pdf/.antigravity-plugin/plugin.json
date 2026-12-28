@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "markdown-to-pdf",
+  "version": "1.0.0",
+  "description": "Typeset Markdown into polished PDFs on your own computer, with 108 templates and good Chinese typography. Needs Node.js 20 or later.",
+  "author": {
+    "name": "bearnext",
+    "url": "https://bearnext.com"
+  },
+  "homepage": "https://pdf.bearnext.com/ai",
+  "keywords": [
+    "markdown",
+    "pdf",
+    "typesetting",
+    "template",
+    "排版",
+    "公文",
+    "简历"
+  ],
+  "displayName": "Markdown 转 PDF",
+  "logo": "assets/icon.png"
+}

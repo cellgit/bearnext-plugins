@@ -1,0 +1,43 @@
+{
+  "name": "markdown-to-pdf",
+  "version": "1.0.0",
+  "description": "Typeset Markdown into polished PDFs on your own computer, with 108 templates and good Chinese typography. Needs Node.js 20 or later.",
+  "author": {
+    "name": "bearnext",
+    "url": "https://bearnext.com"
+  },
+  "homepage": "https://pdf.bearnext.com/ai",
+  "keywords": [
+    "markdown",
+    "pdf",
+    "typesetting",
+    "template",
+    "排版",
+    "公文",
+    "简历"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "interface": {
+    "displayName": "Markdown 转 PDF",
+    "shortDescription": "把 Markdown 排成漂亮的 PDF",
+    "longDescription": "周报、合同、发票、公文、论文、简历、试卷等 108 个模板，中文排版讲究。在你的电脑上排，文档不上传。免费，不用登录，要装 Node.js 20 以上。",
+    "developerName": "bearnext",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://pdf.bearnext.com",
+    "privacyPolicyURL": "https://pdf.bearnext.com/privacy",
+    "termsOfServiceURL": "https://pdf.bearnext.com/terms",
+    "defaultPrompt": [
+      "把这份 Markdown 排成 PDF",
+      "写一份本周周报，排成 PDF",
+      "用公文模板写一份放假通知，存成 PDF"
+    ],
+    "brandColor": "#1F1F1F",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

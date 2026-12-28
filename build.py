@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""三个插件的清单都从这里生成：各家要的文件名和写法不同，内容相同。改了就跑 python3 build.py。
-skills/ 和 assets/ 是手写、手放的，不生成。"""
+"""几个插件的清单都从这里生成：各家要的文件名和写法不同，内容相同。改了就跑 python3 build.py。
+skills/、assets/ 和 server/ 是手写、手放的，不生成。"""
 import json
 from pathlib import Path
 
@@ -36,6 +36,17 @@ PLUGINS = [
         "keywords": ["kaoyan", "past papers", "exam", "考研", "真题"],
         "prompts": ["找近五年的考研数学一真题", "考研英语一最早能找到哪一年的", "我 12 月考政治，帮我把真题排进每周计划"],
     },
+    {
+        # 在用户电脑上跑，不是网上的服务
+        "name": "markdown-to-pdf", "title": "Markdown 转 PDF", "site": "https://pdf.bearnext.com",
+        "server": "server/server.mjs", "category": "Productivity", "capabilities": ["Read", "Write"], "color": "#1F1F1F",
+        "terms": "/terms", "privacy": "/privacy",
+        "short": "把 Markdown 排成漂亮的 PDF",
+        "long": "周报、合同、发票、公文、论文、简历、试卷等 108 个模板，中文排版讲究。在你的电脑上排，文档不上传。免费，不用登录，要装 Node.js 20 以上。",
+        "description": "Typeset Markdown into polished PDFs on your own computer, with 108 templates and good Chinese typography. Needs Node.js 20 or later.",
+        "keywords": ["markdown", "pdf", "typesetting", "template", "排版", "公文", "简历"],
+        "prompts": ["把这份 Markdown 排成 PDF", "写一份本周周报，排成 PDF", "用公文模板写一份放假通知，存成 PDF"],
+    },
 ]
 
 
@@ -46,7 +57,9 @@ def write(path, data):
 
 
 for p in PLUGINS:
-    at, url = "plugins/" + p["name"], p["site"] + "/mcp"
+    at, url, server = "plugins/" + p["name"], p["site"] + "/mcp", p.get("server")
+    # 本机跑的，各家指插件目录的写法不同
+    local = lambda root: {"command": "node", "args": ["${" + root + "}/" + server]}
     base = {
         "name": p["name"], "version": VERSION, "description": p["description"],
         "author": TEAM, "homepage": p["site"] + "/ai", "keywords": p["keywords"],
@@ -56,31 +69,39 @@ for p in PLUGINS:
         "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", **base,
         "extensions": {"com.openai": {"interface": {
             "displayName": p["title"], "shortDescription": p["short"], "longDescription": p["long"],
-            "developerName": TEAM["name"], "category": "Education", "capabilities": ["Read"],
+            "developerName": TEAM["name"], "category": p.get("category", "Education"), "capabilities": p.get("capabilities", ["Read"]),
             "websiteURL": p["site"], "privacyPolicyURL": p["site"] + p["privacy"], "termsOfServiceURL": p["site"] + p["terms"],
-            "defaultPrompt": p["prompts"], "brandColor": "#0E7C6B",
+            "defaultPrompt": p["prompts"], "brandColor": p.get("color", "#0E7C6B"),
             "composerIcon": "./assets/icon.png", "logo": "./assets/icon.png",
         }}},
     })
     write(at + "/mcp.json", {
         "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-        "mcpServers": {p["name"]: {"type": "streamable-http", "url": url, "extensions": {"com.openai": {"auth": {"type": "none"}}}}},
+        "mcpServers": {p["name"]: {"type": "stdio", **local("PLUGIN_ROOT")} if server else
+                       {"type": "streamable-http", "url": url, "extensions": {"com.openai": {"auth": {"type": "none"}}}}},
     })
     # Antigravity 默认只认自己的写法，通用格式还没放开
     write(at + "/.antigravity-plugin/plugin.json", {
         "$schema": "https://antigravity.google/schemas/v1/plugin.json", **base, "displayName": p["title"], "logo": "assets/icon.png",
     })
-    write(at + "/mcp_config.json", {"mcpServers": {p["name"]: {"serverUrl": url}}})
+    write(at + "/mcp_config.json", {"mcpServers": {p["name"]: local("PLUGIN_ROOT") if server else {"serverUrl": url}}})
     # Claude 读这两个
     write(at + "/.claude-plugin/plugin.json", {**base, "displayName": p["title"]})
-    write(at + "/.mcp.json", {"mcpServers": {p["name"]: {"type": "http", "url": url}}})
+    write(at + "/.mcp.json", {"mcpServers": {p["name"]: local("CLAUDE_PLUGIN_ROOT") if server else {"type": "http", "url": url}}})
+    # Codex 会去读 Claude 的那份，却不认里面的目录变量：本机跑的要单独给它一份，目录从插件算起
+    if server:
+        interface = json.loads((ROOT / at / "plugin.json").read_text())["extensions"]["com.openai"]["interface"]
+        write(at + "/.codex-plugin/plugin.json", {**base, "skills": "./skills/", "mcpServers": "./.codex-plugin/mcp.json", "interface": interface})
+        write(at + "/.codex-plugin/mcp.json", {"mcpServers": {p["name"]: {
+            # Codex 只把点了名的环境变量给它
+            "command": "node", "args": ["./" + server], "cwd": ".", "tool_timeout_sec": 600, "env_vars": ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "NO_PROXY", "no_proxy"]}}})
 
 write(".claude-plugin/marketplace.json", {
-    "name": "bearnext", "owner": TEAM, "description": "英语听力、高考真题、考研真题",
-    "plugins": [{"name": p["name"], "source": "./plugins/" + p["name"], "description": p["description"], "category": "education"} for p in PLUGINS],
+    "name": "bearnext", "owner": TEAM, "description": "英语听力、高考真题、考研真题、Markdown 转 PDF",
+    "plugins": [{"name": p["name"], "source": "./plugins/" + p["name"], "description": p["description"], "category": p.get("category", "Education").lower()} for p in PLUGINS],
 })
 write(".agents/plugins/marketplace.json", {
     "name": "bearnext", "interface": {"displayName": "bearnext"},
     "plugins": [{"name": p["name"], "source": {"source": "local", "path": "./plugins/" + p["name"]},
-                 "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Education"} for p in PLUGINS],
+                 "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": p.get("category", "Education")} for p in PLUGINS],
 })
