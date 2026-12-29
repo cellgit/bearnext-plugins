@@ -15,6 +15,8 @@
 
 ## 装
 
+用哪个装哪个。下面以 `podcast-english` 为例，别的换成表里的名字。
+
 Claude Code：
 
 ```bash
@@ -29,19 +31,23 @@ codex plugin marketplace add cellgit/bearnext-plugins
 codex plugin add podcast-english@bearnext
 ```
 
-Antigravity，一次装全部：
-
-```bash
-agy plugin install https://github.com/cellgit/bearnext-plugins
-```
-
-只装一个：
+Antigravity：
 
 ```bash
 agy plugin install https://github.com/cellgit/bearnext-plugins/tree/main/plugins/podcast-english
 ```
 
-别的插件把 `podcast-english` 换成表里的名字。
+### 全部安装
+
+Antigravity 一条命令装全部：
+
+```bash
+agy plugin install https://github.com/cellgit/bearnext-plugins
+```
+
+Claude Code 和 Codex 要逐个装。
+
+### 不用插件
 
 前三个插件在 Claude、ChatGPT、T3 Code 的桌面版直接填 MCP 地址，步骤见 [播客学英语](https://podcast.bearnext.com/ai)、[高考真题](https://exam.bearnext.com/ai)、[考研真题](https://master.bearnext.com/ai)。
 
