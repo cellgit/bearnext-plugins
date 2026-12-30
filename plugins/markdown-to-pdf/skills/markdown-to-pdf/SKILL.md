@@ -14,4 +14,5 @@ description: Write a document and typeset it as a finished PDF, or turn an exist
 7. 说 PDF 已经有了：先问用户能不能盖掉，再加 `overwrite: true`。
 8. 排好后告诉用户 PDF 在哪、几页。能看 PDF 的话，自己先看一眼版面。
 
-第一次用要下载排版引擎和字体，可能要等一分钟，先跟用户说一声。
+「通用文档」「极简笔记」在用户电脑上排，第一次要下载排版引擎和字体，可能要等一分钟，先说一声。
+其他模板会把文档和图片送到国内的服务器上排，排完就删。用户说过文档不能外传，就只用这两个。

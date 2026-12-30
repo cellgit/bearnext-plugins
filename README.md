@@ -15,7 +15,7 @@
 
 前三个插件是一个 MCP 地址加一份使用说明（skill）。服务在网站仓库的 `server/mcp`，这里不含服务代码。
 
-`markdown-to-pdf` 在你自己的电脑上跑，文档不上传，要装 Node.js 20 以上，只能用在 Claude Code、Codex、Antigravity 里。用法见 [AI 插件](https://pdf.bearnext.com/ai)。
+`markdown-to-pdf` 装在你自己的电脑上，「通用文档」「极简笔记」在本机排，其他模板在国内服务器上排，排完就删。要装 Node.js 20 以上，只能用在 Claude Code、Codex、Antigravity 里。用法见 [AI 插件](https://pdf.bearnext.com/ai)。
 
 ## 装
 

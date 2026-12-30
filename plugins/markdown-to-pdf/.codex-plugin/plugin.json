@@ -1,7 +1,7 @@
 {
   "name": "markdown-to-pdf",
-  "version": "1.0.0",
-  "description": "Typeset Markdown into polished PDFs on your own computer, with 108 templates and good Chinese typography. Needs Node.js 20 or later.",
+  "version": "2.0.0",
+  "description": "Typeset Markdown into polished PDFs, with 108 templates and good Chinese typography. Two templates run on your computer; the rest are typeset on a server in mainland China, then deleted. Needs Node.js 20 or later.",
   "author": {
     "name": "bearnext",
     "url": "https://bearnext.com"
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Markdown 转 PDF",
     "shortDescription": "把 Markdown 排成漂亮的 PDF",
-    "longDescription": "周报、合同、发票、公文、论文、简历、试卷等 108 个模板，中文排版讲究。在你的电脑上排，文档不上传。免费，不用登录，要装 Node.js 20 以上。",
+    "longDescription": "周报、合同、发票、公文、论文、简历、试卷等 108 个模板，中文排版讲究。「通用文档」「极简笔记」在你电脑上排，其他的在国内服务器上排，排完就删。免费，不用登录，要装 Node.js 20 以上。",
     "developerName": "bearnext",
     "category": "Productivity",
     "capabilities": [

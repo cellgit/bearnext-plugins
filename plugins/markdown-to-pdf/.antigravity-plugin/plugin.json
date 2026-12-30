@@ -1,8 +1,8 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "markdown-to-pdf",
-  "version": "1.0.0",
-  "description": "Typeset Markdown into polished PDFs on your own computer, with 108 templates and good Chinese typography. Needs Node.js 20 or later.",
+  "version": "2.0.0",
+  "description": "Typeset Markdown into polished PDFs, with 108 templates and good Chinese typography. Two templates run on your computer; the rest are typeset on a server in mainland China, then deleted. Needs Node.js 20 or later.",
   "author": {
     "name": "bearnext",
     "url": "https://bearnext.com"

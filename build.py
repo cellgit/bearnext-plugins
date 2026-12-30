@@ -37,13 +37,13 @@ PLUGINS = [
         "prompts": ["找近五年的考研数学一真题", "考研英语一最早能找到哪一年的", "我 12 月考政治，帮我把真题排进每周计划"],
     },
     {
-        # 在用户电脑上跑，不是网上的服务
-        "name": "markdown-to-pdf", "title": "Markdown 转 PDF", "site": "https://pdf.bearnext.com",
+        # 在用户电脑上跑，不是网上的服务；会员模板送到排版服务器
+        "name": "markdown-to-pdf", "version": "2.0.0", "title": "Markdown 转 PDF", "site": "https://pdf.bearnext.com",
         "server": "server/server.mjs", "category": "Productivity", "capabilities": ["Read", "Write"], "color": "#1F1F1F",
         "terms": "/terms", "privacy": "/privacy",
         "short": "把 Markdown 排成漂亮的 PDF",
-        "long": "周报、合同、发票、公文、论文、简历、试卷等 108 个模板，中文排版讲究。在你的电脑上排，文档不上传。免费，不用登录，要装 Node.js 20 以上。",
-        "description": "Typeset Markdown into polished PDFs on your own computer, with 108 templates and good Chinese typography. Needs Node.js 20 or later.",
+        "long": "周报、合同、发票、公文、论文、简历、试卷等 108 个模板，中文排版讲究。「通用文档」「极简笔记」在你电脑上排，其他的在国内服务器上排，排完就删。免费，不用登录，要装 Node.js 20 以上。",
+        "description": "Typeset Markdown into polished PDFs, with 108 templates and good Chinese typography. Two templates run on your computer; the rest are typeset on a server in mainland China, then deleted. Needs Node.js 20 or later.",
         "keywords": ["markdown", "pdf", "typesetting", "template", "排版", "公文", "简历"],
         "prompts": ["把这份 Markdown 排成 PDF", "写一份本周周报，排成 PDF", "用公文模板写一份放假通知，存成 PDF"],
     },
@@ -61,7 +61,7 @@ for p in PLUGINS:
     # 本机跑的，各家指插件目录的写法不同
     local = lambda root: {"command": "node", "args": ["${" + root + "}/" + server]}
     base = {
-        "name": p["name"], "version": VERSION, "description": p["description"],
+        "name": p["name"], "version": p.get("version", VERSION), "description": p["description"],
         "author": TEAM, "homepage": p["site"] + "/ai", "keywords": p["keywords"],
     }
     # 通用格式（Agent Plugins）：Codex、ChatGPT、Antigravity 读这两个
