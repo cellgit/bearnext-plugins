@@ -4,7 +4,7 @@
     "name": "bearnext",
     "url": "https://bearnext.com"
   },
-  "description": "英语听力、高考真题、考研真题",
+  "description": "英语听力、高考真题、考研真题、Markdown 转 PDF",
   "plugins": [
     {
       "name": "podcast-english",
@@ -23,6 +23,12 @@
       "source": "./plugins/kaoyan-papers",
       "description": "Find past papers of the kaoyan, China's postgraduate entrance exam: politics, English I and Mathematics I.",
       "category": "education"
+    },
+    {
+      "name": "markdown-to-pdf",
+      "source": "./plugins/markdown-to-pdf",
+      "description": "Typeset Markdown into polished PDFs on your own computer, with 108 templates and good Chinese typography. Needs Node.js 20 or later.",
+      "category": "productivity"
     }
   ]
 }
